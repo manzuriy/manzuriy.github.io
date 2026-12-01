@@ -21,9 +21,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{overflow-x:clip}
-body{background:#2b170f url(satin.jpg) center/cover fixed;color:var(--ink);font:16px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body{background:#2b170f url(satin.jpg) center top/100% auto repeat-y;color:var(--ink);font:16px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 main{max-width:440px;margin:0 auto;padding:clamp(18px,4vw,36px) 16px 40px;display:grid;gap:26px}
-.p{position:relative;text-align:center;border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.p{position:relative;text-align:center;border-radius:34px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .cr{background:var(--cream)}
 .sk{color:var(--cream);background:#3b2016 url(satin.jpg) center/cover}
 .arch{border-radius:210px 210px 34px 34px}
@@ -34,7 +34,7 @@ h2.sc{font-size:48px;margin-bottom:12px}
 .caps{font:500 14px/1.65 "Cormorant SC","Cormorant Garamond",serif;letter-spacing:.04em;max-width:290px;margin:0 auto 12px}
 .sk .caps{color:#f1e5d3;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .in{padding:40px 26px 42px}
-.deco{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+.deco{position:absolute;pointer-events:none}
 /* hero */
 .hero{padding:30px 0 30px}
 .hero h1{font-size:clamp(46px,13vw,58px);padding:0 18px}
@@ -63,7 +63,7 @@ h2.sc{font-size:48px;margin-bottom:12px}
 .marble{display:block;width:100%;height:80px;border-radius:34px 34px 0 0}
 .btn{display:inline-block;min-height:44px;min-width:190px;padding:11px 26px;border-radius:30px;background:var(--cream);color:var(--choc);font:600 15px "Cormorant SC",serif;letter-spacing:.12em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .btn:focus-visible,input:focus-visible,.opt:focus-within,.env:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.chand{display:block;width:150px;margin:20px auto -10px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.chand{display:block;width:150px;margin:20px auto -10px}
 /* timing */
 .tf{background:var(--choc);padding:10px;border-radius:220px}
 .ti{background:var(--cream);border-radius:210px;padding:52px 22px 56px}
@@ -81,7 +81,7 @@ h2.sc{font-size:48px;margin-bottom:12px}
 /* wishes */
 .w-fl{left:-14px;top:-52px;width:190px}
 .w-rb{right:-14px;top:-50px;width:120px;transform:scaleX(-1) rotate(10deg)}
-.dv{display:block;width:170px;margin:14px auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.dv{display:block;width:170px;margin:14px auto}
 /* rsvp */
 .ovalwrap{position:relative;width:220px;margin:0 auto}
 .ovalwrap img{width:100%;display:block}
@@ -91,7 +91,7 @@ form{display:grid;gap:10px;text-align:left;margin-top:14px}
 input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14px;border-radius:12px;border:1px solid var(--gold);background:#fff;color:var(--ink)}
 .opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid rgba(200,162,92,.5);font:500 15px "Cormorant SC",serif;cursor:pointer;background:#fffaf2}
 .opt input{accent-color:var(--gold);width:18px;height:18px}
-.env{display:block;width:200px;margin:10px auto 0;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(59,32,22,.25));transition:transform .2s}
+.env{display:block;width:200px;margin:10px auto 0;padding:0;border:0;background:none;cursor:pointer;transition:transform .2s}
 .env:hover{transform:translateY(-3px)}
 .env img{width:100%;display:block}
 .envl{text-align:center;font:600 12px "Cormorant SC",serif;color:#9a7b52}
@@ -99,11 +99,10 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 .ok.show{display:block}
 .ok textarea{width:100%;min-height:80px;margin:8px 0;font:15px "Cormorant Garamond",serif;border:1px solid var(--gold);border-radius:10px;padding:8px}
 /* closing */
-.gaz{display:block;width:200px;margin:10px auto 4px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.gaz{display:block;width:200px;margin:10px auto 4px}
 .sign{font-size:42px}
 .note{text-align:center;font:500 12px "Cormorant SC",serif;color:rgba(251,247,240,.65)}
 @media(max-width:380px){.g-fl,.w-fl{width:160px}}
-@media(prefers-reduced-motion:no-preference){.chand{animation:sw 6s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes sw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}}
 
 /* intro: sparkles, handwriting, dancing couple */
 .intro{position:fixed;inset:0;z-index:50;display:none;background:#000;overflow:hidden;transition:opacity 1s ease,visibility 1s}
@@ -124,7 +123,7 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 .nm small{display:block;font:600 13px "Cormorant SC",serif;letter-spacing:.3em;color:#d9c39a}
 .nm b{display:block;font:500 clamp(30px,9vw,44px)/1.1 "Cormorant SC",serif;letter-spacing:.12em;margin:8px 0}
 .nm span{font:500 15px "Cormorant SC",serif;letter-spacing:.25em;color:#e9cf94}
-.go{position:absolute;left:50%;bottom:7%;white-space:nowrap;transform:translateX(-50%);min-height:46px;padding:12px 30px;border-radius:30px;border:1px solid rgba(233,207,148,.8);background:rgba(20,12,8,.55);backdrop-filter:blur(4px);color:#f3e6cc;font:600 15px "Cormorant SC",serif;letter-spacing:.12em;cursor:pointer;opacity:0;transition:opacity .8s}
+.go{position:absolute;left:50%;bottom:7%;white-space:nowrap;transform:translateX(-50%);min-height:46px;padding:12px 30px;border-radius:30px;border:1px solid rgba(233,207,148,.8);background:rgba(20,12,8,.7);color:#f3e6cc;font:600 15px "Cormorant SC",serif;letter-spacing:.12em;cursor:pointer;opacity:0;transition:opacity .8s}
 .go.show{opacity:1}
 .go:focus-visible,.skip:focus-visible{outline:2px solid #e9cf94;outline-offset:3px}
 .skip{position:absolute;right:14px;top:14px;min-height:40px;padding:8px 14px;border:0;border-radius:20px;background:rgba(255,255,255,.08);color:rgba(243,230,204,.7);font:500 13px "Cormorant SC",serif;cursor:pointer}
@@ -157,15 +156,15 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 </section>
 
 <section class="p sk arch" style="margin-bottom:30px">
- <img class="pearl" src="pearls.webp" alt="">
+ <img loading="lazy" decoding="async" class="pearl" src="pearls.webp" alt="">
  <div class="in" style="padding-top:14px;padding-bottom:130px">
   <h2 class="sc">Aziz mehmonlar!</h2>
   <p class="caps">Hayotimizdagi eng muhim kun – oilamiz tug‘iladigan kunni siz bilan birga nishonlashdan baxtiyor bo‘lamiz</p>
   <div class="dt">12/06/2027</div>
   <div class="calbox"><div class="water">Iyun</div><div class="cal" id="cal" aria-label="2027-yil iyun taqvimi, 12-iyun belgilangan"></div></div>
  </div>
- <img class="deco g-rb" src="ribbon.webp" alt="">
- <img class="deco g-fl" src="flowers.webp" alt="">
+ <img loading="lazy" decoding="async" class="deco g-rb" src="ribbon.webp" alt="">
+ <img loading="lazy" decoding="async" class="deco g-fl" src="flowers.webp" alt="">
 </section>
 
 <section class="p cr">
@@ -182,7 +181,7 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
   <h2 class="sc">To‘y manzili</h2>
   <p class="caps">«Grand Sultan» restorani<br>Samarqand shahri</p>
   <p style="margin:16px 0 0"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Sultan%20restorani%20Samarqand" target="_blank" rel="noopener">XARITA</a></p>
-  <img class="chand" src="chandelier.webp" alt="">
+  <img loading="lazy" decoding="async" class="chand" src="chandelier.webp" alt="">
  </div>
 </section>
 
@@ -201,7 +200,7 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 </section>
 
 <section class="p cr" style="margin-top:20px">
- <img class="deco d-rb" src="ribbon.webp" alt="">
+ <img loading="lazy" decoding="async" class="deco d-rb" src="ribbon.webp" alt="">
  <div class="in">
   <h2 class="sc">Libos uslubi</h2>
   <p class="caps">To‘yimiz ranglarini libosingizda qo‘llab-quvvatlasangiz, biz uchun juda yoqimli bo‘ladi</p>
@@ -217,20 +216,20 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 </section>
 
 <section class="p sk" style="margin-top:40px">
- <img class="deco w-rb" src="ribbon.webp" alt="">
- <img class="deco w-fl" src="flowers.webp" alt="">
+ <img loading="lazy" decoding="async" class="deco w-rb" src="ribbon.webp" alt="">
+ <img loading="lazy" decoding="async" class="deco w-fl" src="flowers.webp" alt="">
  <div class="in" style="padding-top:120px">
   <h2 class="sc">Tilaklar</h2>
   <p class="caps">Qo‘llarimiz quchoqlar uchun bo‘sh bo‘lishi uchun gul o‘rniga sovg‘alaringizni konvertda olib kelsangiz, xursand bo‘lamiz</p>
-  <img class="dv" src="divider.webp" alt="">
+  <img loading="lazy" decoding="async" class="dv" src="divider.webp" alt="">
   <p class="caps">Eng katta sovg‘a – shu kuni yonimizda bo‘lishingiz va yangi oilamiz uchun qilgan duolaringiz</p>
-  <img class="dv" src="divider.webp" alt="">
+  <img loading="lazy" decoding="async" class="dv" src="divider.webp" alt="">
  </div>
 </section>
 
 <section class="p cr">
  <div class="in">
-  <div class="ovalwrap"><img src="oval.webp" alt=""><h2 class="sc">Anketa</h2></div>
+  <div class="ovalwrap"><img loading="lazy" decoding="async" src="oval.webp" alt=""><h2 class="sc">Anketa</h2></div>
   <p class="caps" style="margin-top:12px">Sizni to‘yimizda ko‘rishdan juda xursand bo‘lamiz! Iltimos, 1-iyun 2027-yilgacha ishtirokingizni tasdiqlang</p>
   <form id="rsvp">
    <label for="nm" class="lbl">Ismingiz</label>
@@ -238,7 +237,7 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
    <label class="opt"><input type="radio" name="go" value="Albatta kelaman" checked> Albatta kelaman</label>
    <label class="opt"><input type="radio" name="go" value="Juftim bilan kelaman"> Juftim bilan kelaman</label>
    <label class="opt"><input type="radio" name="go" value="Afsuski, kela olmayman"> Afsuski, kela olmayman</label>
-   <button class="env" type="submit" aria-label="Javobni yuborish"><img src="envelope.webp" alt=""></button>
+   <button class="env" type="submit" aria-label="Javobni yuborish"><img loading="lazy" decoding="async" src="envelope.webp" alt=""></button>
    <div class="envl">Konvertni bosing</div>
    <div class="hint" id="hint">Avval ismingizni yozing</div>
   </form>
@@ -250,10 +249,10 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 </section>
 
 <section class="p sk arch">
- <img class="pearl" src="pearls.webp" alt="">
+ <img loading="lazy" decoding="async" class="pearl" src="pearls.webp" alt="">
  <div class="in" style="padding-top:8px">
   <p class="caps">Barcha savollar bo‘yicha to‘y tashkilotchimizga murojaat qilishingiz mumkin:<br><span style="white-space:nowrap">+998 90 555 00 00</span><br>Malika</p>
-  <img class="gaz" src="gazebo.webp" alt="">
+  <img loading="lazy" decoding="async" class="gaz" src="gazebo.webp" alt="">
   <p class="sc sign">Muhabbat bilan,<br>Fahriddin<br>&amp; Kamola!</p>
  </div>
 </section>
