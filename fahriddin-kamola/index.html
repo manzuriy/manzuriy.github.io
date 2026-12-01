@@ -125,6 +125,9 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 .nm span{font:500 15px "Cormorant SC",serif;letter-spacing:.25em;color:#e9cf94}
 .go{position:absolute;left:50%;bottom:7%;white-space:nowrap;transform:translateX(-50%);min-height:46px;padding:12px 30px;border-radius:30px;border:1px solid rgba(233,207,148,.8);background:rgba(20,12,8,.7);color:#f3e6cc;font:600 15px "Cormorant SC",serif;letter-spacing:.12em;cursor:pointer;opacity:0;transition:opacity .8s}
 .go.show{opacity:1}
+.play{position:absolute;left:50%;top:58%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1px solid rgba(233,207,148,.9);background:rgba(20,12,8,.6);color:#f3e6cc;display:none;place-items:center;cursor:pointer}
+.play svg{width:30px;height:30px;margin-left:4px}
+.play.show{display:grid}
 .go:focus-visible,.skip:focus-visible{outline:2px solid #e9cf94;outline-offset:3px}
 .skip{position:absolute;right:14px;top:14px;min-height:40px;padding:8px 14px;border:0;border-radius:20px;background:rgba(255,255,255,.08);color:rgba(243,230,204,.7);font:500 13px "Cormorant SC",serif;cursor:pointer}
 .hint{display:none;text-align:center;font:600 13px "Cormorant SC",serif;color:#a8472f}
@@ -141,7 +144,8 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
  <canvas id="stars" aria-hidden="true"></canvas>
  <div class="s1" id="s1"><div class="wr">Sizni taklif qilamiz</div><div class="sub">to‘yimizni birga nishonlash uchun</div></div>
  <div class="s2" id="s2">
-  <video id="iv" muted playsinline preload="auto" poster="intro_poster.jpg"><source src="intro.webm" type="video/webm"><source src="intro.mp4" type="video/mp4"></video>
+  <video id="iv" muted autoplay playsinline webkit-playsinline preload="auto" poster="intro_poster.jpg"><source src="intro.mp4" type="video/mp4"><source src="intro.webm" type="video/webm"></video>
+  <button class="play" id="play" type="button" aria-label="Videoni ko‘rish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></button>
   <div class="nm"><small>Nikoh to‘yi</small><b>Fahriddin &amp; Kamola</b><span>12 · 06 · 2027</span></div>
   <button class="go" id="go" type="button">Taklifnomani ochish</button>
  </div>
@@ -278,7 +282,12 @@ const dr=()=>{if(!run)return;cx.clearRect(0,0,innerWidth,innerHeight);for(const 
 const v=$('iv');let done=false;
 const close=()=>{if(done)return;done=true;it.classList.add('gone');document.body.style.overflow='';setTimeout(()=>{run=false;try{v.pause()}catch(e){}},1100)};
 setTimeout(()=>{$('s1').classList.add('out')},5200);
-setTimeout(()=>{$('s2').classList.add('on');try{const p=v.play();if(p)p.catch(()=>{})}catch(e){}},5900);
+v.muted=true;v.defaultMuted=true;v.pause();
+const tryPlay=()=>{let ok=false;try{const p=v.play();if(p)p.then(()=>{ok=true}).catch(()=>$('play').classList.add('show'))}catch(e){$('play').classList.add('show')}
+ setTimeout(()=>{if(v.paused||v.currentTime<.2)$('play').classList.add('show')},1800)};
+setTimeout(()=>{$('s2').classList.add('on');v.currentTime=0;tryPlay()},5900);
+$('play').addEventListener('click',()=>{$('play').classList.remove('show');v.muted=true;v.play().catch(()=>{})});
+$('s2').addEventListener('click',e=>{if(e.target.id!=='go'&&v.paused&&!v.ended){$('play').classList.remove('show');v.play().catch(()=>{})}});
 v.addEventListener('ended',()=>$('go').classList.add('show'));
 setTimeout(()=>$('go').classList.add('show'),12500);
 $('go').addEventListener('click',close);$('skip').addEventListener('click',close);
