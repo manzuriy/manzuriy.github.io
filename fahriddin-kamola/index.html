@@ -105,15 +105,17 @@ input[type=text]{width:100%;font:16px "Cormorant Garamond",serif;padding:10px 14
 @media(max-width:380px){.g-fl,.w-fl{width:160px}}
 
 /* intro: sparkles, handwriting, dancing couple */
-.intro{position:fixed;inset:0;z-index:50;display:none;background:#000;overflow:hidden;transition:opacity 1s ease,visibility 1s}
+.intro{position:fixed;inset:0;z-index:50;display:none;background:#000;overflow:hidden;transition:opacity .5s ease,visibility .5s}
+main{transition:opacity .9s ease .45s}
+.js body.lock main{opacity:0;transition:none}
 .js .intro{display:block}
 .intro.gone{opacity:0;visibility:hidden}
 #stars{position:absolute;inset:0;width:100%;height:100%}
-.s1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;transition:opacity .9s}
+.s1{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);place-content:center;padding:0 18px;text-align:center;transition:opacity .9s}
 .s1.out{opacity:0}
-.wr{font-family:"Great Vibes",cursive;font-size:clamp(48px,14vw,72px);color:#f3e6cc;text-shadow:0 0 18px rgba(255,230,190,.5);clip-path:inset(0 100% 0 0);animation:wr 2.6s cubic-bezier(.4,.1,.3,1) .9s forwards;padding:0 12px}
+.wr{font-family:"Great Vibes",cursive;font-size:clamp(40px,12vw,68px);line-height:1.25;overflow-wrap:break-word;color:#f3e6cc;text-shadow:0 0 18px rgba(255,230,190,.5);clip-path:inset(0 100% 0 0);animation:wr 2.6s cubic-bezier(.4,.1,.3,1) .9s forwards;padding:0 12px}
 @keyframes wr{to{clip-path:inset(0 0 0 0)}}
-.sub{font:500 15px "Cormorant SC",serif;letter-spacing:.14em;color:#d9c39a;opacity:0;animation:fi 1.2s ease 3.2s forwards}
+ .sub{font:500 14px "Cormorant SC",serif;letter-spacing:.08em;padding:0 6px;color:#d9c39a;opacity:0;animation:fi 1.2s ease 3.2s forwards}
 @keyframes fi{to{opacity:1}}
 .s2{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;pointer-events:none}
 .s2.on{opacity:1;pointer-events:auto}
@@ -274,13 +276,13 @@ const T=new Date('2027-06-12T17:00:00+05:00');const p=n=>String(n).padStart(2,'0
 const tick=()=>{let x=Math.max(0,T-Date.now())/1000;$('d').textContent=Math.floor(x/86400);x%=86400;$('h').textContent=p(Math.floor(x/3600));x%=3600;$('m').textContent=p(Math.floor(x/60));$('s').textContent=p(Math.floor(x%60))};
 tick();setInterval(tick,1000);
 $('rsvp').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim();if(!n){$('hint').classList.add('show');$('nm').focus();return}$('hint').classList.remove('show');document.querySelector('.env').classList.add('done');const g=document.querySelector('input[name=go]:checked').value;$('msg').value='Assalomu alaykum, Fahriddin va Kamola! '+n+': '+g+'. 12-iyungi to‘yingizga javob.';setTimeout(()=>{$('ok').classList.add('show');document.querySelector('.env').style.display='none';document.querySelector('.envl').style.display='none'},850)});
-const it=$('intro');document.body.style.overflow='hidden';
+const it=$('intro');document.body.style.overflow='hidden';document.body.classList.add('lock');
 const cv=$('stars'),cx=cv.getContext('2d');let st=[],run=true;
 const rs=()=>{const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0);st=Array.from({length:Math.round(innerWidth*innerHeight/2200)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.3,p:Math.random()*6.28,v:Math.random()*.03+.01,d:Math.random()*.15+.03}))};
 rs();addEventListener('resize',rs);
 const dr=()=>{if(!run)return;cx.clearRect(0,0,innerWidth,innerHeight);for(const q of st){q.p+=q.v;q.y-=q.d;if(q.y<0)q.y=innerHeight;const a=.35+.65*Math.abs(Math.sin(q.p));cx.globalAlpha=a;cx.fillStyle='#fff6e0';cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.28);cx.fill();if(q.r>1.4&&a>.9){cx.globalAlpha=a*.5;cx.fillRect(q.x-4,q.y-.3,8,.6);cx.fillRect(q.x-.3,q.y-4,.6,8)}}requestAnimationFrame(dr)};dr();
 const v=$('iv');let done=false;
-const close=()=>{if(done)return;done=true;it.classList.add('gone');document.body.style.overflow='';setTimeout(()=>{run=false;try{v.pause()}catch(e){}},1100)};
+const close=()=>{if(done)return;done=true;it.classList.add('gone');document.body.style.overflow='';document.body.classList.remove('lock');setTimeout(()=>{run=false;try{v.pause()}catch(e){}},1100)};
 setTimeout(()=>{$('s1').classList.add('out')},5200);
 v.muted=true;v.defaultMuted=true;v.pause();
 const tryPlay=()=>{let ok=false;try{const p=v.play();if(p)p.then(()=>{ok=true}).catch(()=>$('play').classList.add('show'))}catch(e){$('play').classList.add('show')}
