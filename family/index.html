@@ -197,7 +197,7 @@ const P=[
   a:['Лучшая дочь','Лучшая мама','Лучший повар семьи — мастер самого вкусного плова'],
   w:'Холажон, ваш плов — легенда нашей семьи! Пусть ваш казан всегда будет полным, дом — гостеприимным, а сердце — радостным.',
   k:{i:['k_nazokat'],t:'Фарина и Фарид'}},
- {id:'maftuna',n:'Мафтуна Хола',r:'Мама Диёра и Мухаммад Амина',
+ {id:'maftuna',n:'Мафтуна Хола',r:'Мама Диёра и Мухаммада Амина',
   a:['Лучшая помощница-дочка','Лучший мейкап-артист года'],
   w:'Холажон, вы делаете всех вокруг красивыми и всегда первой приходите на помощь. Пусть в новом году клиентов будет много, а вдохновения — ещё больше.',
   k:{i:['k_maftuna'],t:'Диёр и Мухаммад Амин'}},
@@ -216,12 +216,12 @@ const [root,...kids]=P;
 const GAR='<img class="gar" src="img/garland.webp" alt="">';
 document.getElementById('tree').innerHTML=GAR+card(root)+GAR+'<div class="lbl rv">Её дочери</div>'+kids.map(c=>GAR+card(c)).join('')+GAR;
 const FT=[['Бахора Онажон','bahora',50,77,23,1],
- ['Малика','malika',21,58,15],['Нафиса','nafisa',30,41,15],['Назокат','nazokat',50,35,15],['Мафтуна','maftuna',70,41,15],['Мехрангиз','mehrangiz',79,58,15],
- ['Манзура','f_manzura',8,53,11],['Амирбек','f_amirbek',13,70,11],
- ['Одина','f_odina',7,39,11],['Гузаль','f_guzal',14,27,11],['Даврон','f_davron',27,18,11],
+ ['Малика','malika',21,58,15],['Нафиса','nafisa',30,41,15],['Назокат','nazokat',50,35,15],['Мафтуна','maftuna',70,41,15],['Мехрангиз','mehrangiz',77,58,15],
+ ['Манзура','f_manzura',10,52,11],['Амирбек','f_amirbek',13,70,11],
+ ['Одина','f_odina',9,39,11],['Гузаль','f_guzal',14,27,11],['Даврон','f_davron',27,18,11],
  ['Фарина','f_farina',41,12,11],['Фарид','f_farid',59,12,11],
  ['Диёр','f_diyor',74,18,11],['Мухаммад Амин','f_muhammadamin',85,29,11],
- ['Абу Бакр','f_abubakr',89,45,11],['Марьям','f_maryam',88,70,11]];
+ ['Абу Бакр','f_abubakr',89,45,11],['Марьям','f_maryam',87,70,11]];
 const ftEl=document.getElementById('ft');
 ftEl.innerHTML='<img class="tbg" src="img/treebg.jpg" alt="">'+FT.map(([n,i,x,y,w,g],k)=>`<figure class="${g?'g':''}" style="left:${x}%;top:${y}%;width:${w}%;--i:${g?0:k}"><img src="img/${i}.jpg" alt="${esc(n)}"><figcaption>${esc(n)}</figcaption></figure>`).join('');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ftEl.classList.add('in');o.disconnect()}},{threshold:.2}).observe(ftEl);
