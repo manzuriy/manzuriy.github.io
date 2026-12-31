@@ -162,6 +162,7 @@ body{background-color:#5e0c14;background-image:
 .sign{font-family:"Marck Script",cursive;font-size:30px;color:#8c1020}
 .row img{border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .sack{display:block;width:62%;max-width:300px;margin:-10px auto 0;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.ph0{flex:1;aspect-ratio:1;display:grid;place-content:center;text-align:center;background:#fff;border:2px dashed rgba(140,16,32,.4);font-family:"Marck Script",cursive;font-size:20px;color:#8c1020;line-height:1.1}.ph0 span{font:700 9px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .fw{border:0;background:#8c1020;color:#fff;font:700 13px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 </style>
 
@@ -176,10 +177,10 @@ const P=[
   a:['Лучший логопед года'],
   w:'Мамочка, ты помогаешь детям заговорить и поверить в себя — это настоящее чудо. Пусть в новом году у тебя будет много сил, здоровья и благодарных учеников.',
   k:{i:['k_malika'],t:'Манзура и Амирбек'}},
- {id:'nafisa',n:'Нафиса Хола',r:'Мама Гузаль и Одины',
+ {id:'nafisa',n:'Нафиса Хола',r:'Мама Гузаль, Даврона и Одины',
   a:['Лучшая мама года','Главный источник новостей семьи'],
   w:'Холажон, благодаря вам семья узнаёт все новости первой! Пусть в новом году новости будут только радостными, а дома — уют и счастье.',
-  k:{i:['k_guzal','k_odina'],t:'Гузаль и Одина'}},
+  k:{i:['k_guzal',null,'k_odina'],t:'Гузаль, Даврон и Одина'}},
  {id:'nazokat',n:'Назокат Хола',r:'Мама Фарины и Фарида',
   a:['Лучшая дочь','Лучшая мама','Лучший повар семьи — мастер самого вкусного плова'],
   w:'Холажон, ваш плов — легенда нашей семьи! Пусть ваш казан всегда будет полным, дом — гостеприимным, а сердце — радостным.',
@@ -197,7 +198,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const card=p=>`<button class="flip rv${p.root?' root':''}" aria-label="${esc(p.n)}: открыть номинации"><div class="inner">
  <div class="face front"><div class="ph"><img src="img/${p.id}.jpg" alt="${esc(p.n)}"></div><h2>${esc(p.n)}</h2><div class="role">${esc(p.r)}</div><div class="tap">Нажмите, чтобы открыть</div></div>
  <div class="face back"><h3>${esc(p.n)}</h3>${p.a.map(a=>`<div class="aw">${MED}<b>«${esc(a)}»</b></div>`).join('')}
- <p>${esc(p.w)}</p>${p.k?`<div class="kids"><div class="pics${p.k.i.length>1?' two':''}">${p.k.i.map(i=>`<img src="img/${i}.jpg" alt="">`).join('')}</div><small>${esc(p.k.t)}</small></div>`:''}
+ <p>${esc(p.w)}</p>${p.k?`<div class="kids"><div class="pics${p.k.i.length>1?' two':''}">${p.k.i.map(i=>i?`<img src="img/${i}.jpg" alt="">`:'<div class="ph0">Даврон<br><span>фото скоро</span></div>').join('')}</div><small>${esc(p.k.t)}</small></div>`:''}
  <div class="tap">Нажмите, чтобы закрыть</div></div></div></button>`;
 const [root,...kids]=P;
 const GAR='<img class="gar" src="img/garland.webp" alt="">';
