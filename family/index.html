@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://manzuriy.github.io/family/thumb.jpg">
 <meta name="claude:search" content="Новогодняя семейная церемония номинаций в виде семейного древа. На ночном зимнем фоне с бирюзовыми куполами и ёлкой — бабушка и её дочери на карточках, которые переворачиваются при нажатии и показывают шуточные номинации года, пожелания и фото детей. В конце общее пожелание и салют.">
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Marck+Script&family=Montserrat:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f6f1e7;--soft:#d5dcee;--gold:#e8c26a;--gold2:#b8892f;--tq:#3fc1c9;--card:#102659}
 *{box-sizing:border-box;min-width:0}
@@ -48,7 +48,7 @@ main{position:relative;z-index:2}
 .start.gone{opacity:0;visibility:hidden}
 .start h2{font-size:clamp(30px,8vw,44px);color:var(--ink)}
 .start p{margin:0;color:var(--gold)}
-.start button{padding:14px 30px;border-radius:999px;border:1.5px solid var(--gold);color:var(--ink);background:#1a3a7a;font-weight:700;animation:pulse 2.2s ease-in-out infinite}
+.start button{padding:14px 30px;border-radius:999px;border:1.5px solid #e8c26a;color:#fff;background:#8c1020;font-weight:700;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .snd{position:absolute;right:14px;top:14px;z-index:6;min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(232,194,106,.5);background:rgba(6,15,38,.5)}
 </style>
@@ -109,6 +109,7 @@ main{position:relative;z-index:2}
 .fw{margin-top:20px;padding:13px 28px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:700}
 </style>
 <section class="fin">
+  <img class="orn" src="img/orn.webp" alt="">
   <div class="box rv">
     <div class="row" id="row"></div>
     <h2>С Новым годом, родные!</h2>
@@ -116,10 +117,53 @@ main{position:relative;z-index:2}
     <p>Пусть 2027 год принесёт каждому дому здоровье, достаток и спокойствие, детям — успехи в учёбе, а всем нам — побольше поводов собираться за одним дастарханом и смеяться до слёз.</p>
     <p class="dua">Пусть Аллах хранит нашу семью, дарует нашей Онажон долгую жизнь, нашим мамам — силы и радость, а детям — светлое будущее. Пусть наша семья всегда будет дружной. Амин.</p>
     <div class="sign">С любовью, Манзура</div>
+    <img class="sack" src="img/sack.webp" alt="">
     <button class="fw" id="fwb">Запустить салют 🎆</button>
   </div>
 </section>
 </main>
+<style>
+/* Красно-зелёный клетчатый стиль после ёлки */
+body{background-color:#5e0c14;background-image:
+ repeating-linear-gradient(90deg,rgba(255,226,170,.09) 0 1px,transparent 1px 42px),
+ repeating-linear-gradient(0deg,rgba(255,226,170,.09) 0 1px,transparent 1px 42px),
+ repeating-linear-gradient(90deg,rgba(12,58,32,.75) 0 26px,transparent 26px 84px),
+ repeating-linear-gradient(0deg,rgba(12,58,32,.75) 0 26px,transparent 26px 84px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 84px),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 6px,transparent 6px 84px);background-attachment:fixed}
+.tree::before{display:none}
+.tree{padding:0 14px 20px}
+.gar{display:block;width:calc(100% + 28px);max-width:none;margin:-34px -14px -30px;position:relative;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.lbl{background:none;border:0;font:800 15px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:44px auto 26px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.face{border:0;border-radius:6px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.front{background:radial-gradient(ellipse at 50% 20%,#a3172a,#7a0d1a 60%,#5c0812)}
+.back{background:#f4ecdc;color:#5c0812}
+.ph{width:178px;height:206px;border-radius:2px;padding:10px 10px 28px;background:#fbf8f1;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(-3deg);margin-bottom:22px}
+.ph::before{display:none}
+.ph::after{content:"";position:absolute;top:-10px;left:50%;width:64px;height:22px;transform:translateX(-50%) rotate(4deg);background:rgba(240,225,190,.75);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ph img{border-radius:0;border:0;height:168px}
+.root .ph{width:212px;height:244px}.root .ph img{height:202px}
+.front h2{font-family:"Marck Script",cursive;font-size:clamp(34px,9.5vw,46px);color:#fbf1dc;font-weight:400}
+.role{font:700 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3c9b6}
+.tap{color:#fbf1dc;opacity:.85;font:700 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.back h3{font-family:"Marck Script",cursive;font-size:36px;color:#8c1020}
+.aw{border:0;border-bottom:1px dashed rgba(140,16,32,.35);border-radius:0;background:none;padding:10px 2px}
+.aw b{color:#5c0812;font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+.back p{color:#5a2a2a}
+.kids img{border:0;border-radius:2px;outline:8px solid #fff;outline-offset:-8px;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.kids .pics{gap:12px}
+.kids small{font-family:"Marck Script",cursive;font-size:24px;color:#8c1020}
+.back .tap{color:#8c1020}
+.fin{padding-top:40px}
+.fin .orn{display:block;width:78%;margin:0 auto -18px;position:relative;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.fin .box{border:0;border-radius:6px;background:#f4ecdc;color:#5c0812;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 22px 50px rgba(0,0,0,.55);padding-top:36px}
+.fin h2{font-family:"Marck Script",cursive;font-size:clamp(38px,10vw,50px);color:#8c1020}
+.fin p{color:#5a2a2a}.dua{color:#5c0812!important;border-left-color:#8c1020}
+.sign{font-family:"Marck Script",cursive;font-size:30px;color:#8c1020}
+.row img{border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.sack{display:block;width:62%;max-width:300px;margin:-10px auto 0;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.fw{border:0;background:#8c1020;color:#fff;font:700 13px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+</style>
 
 <script>
 {
@@ -156,7 +200,8 @@ const card=p=>`<button class="flip rv${p.root?' root':''}" aria-label="${esc(p.n
  <p>${esc(p.w)}</p>${p.k?`<div class="kids"><div class="pics${p.k.i.length>1?' two':''}">${p.k.i.map(i=>`<img src="img/${i}.jpg" alt="">`).join('')}</div><small>${esc(p.k.t)}</small></div>`:''}
  <div class="tap">Нажмите, чтобы закрыть</div></div></div></button>`;
 const [root,...kids]=P;
-document.getElementById('tree').innerHTML=card(root)+'<div class="lbl rv">Её дочери</div>'+kids.map(card).join('');
+const GAR='<img class="gar" src="img/garland.webp" alt="">';
+document.getElementById('tree').innerHTML=GAR+card(root)+GAR+'<div class="lbl rv">Её дочери</div>'+kids.map(c=>GAR+card(c)).join('')+GAR;
 document.getElementById('row').innerHTML=P.map(p=>`<img src="img/${p.id}.jpg" alt="">`).join('');
 
 const mu=new Audio('music.mp3');mu.loop=true;let mOn=false;
@@ -225,7 +270,7 @@ document.getElementById('snd').onclick=()=>{if(mu.paused){mu.play().catch(()=>{}
 if(!RM){const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,d,ST=[],BK=[],SN=[];
  const BC=['255,211,107','255,77,90','124,240,255','63,174,90','255,240,200'];
  const r=()=>{d=Math.min(devicePixelRatio||1,1.5);w=c.width=innerWidth*d;h=c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
-  ST=Array.from({length:140},()=>({x:Math.random()*w,y:Math.random()*h,r:(.4+Math.random()*1)*d,p:Math.random()*6,s:.5+Math.random()*2}));
+  ST=Array.from({length:0},()=>({x:Math.random()*w,y:Math.random()*h,r:(.4+Math.random()*1)*d,p:Math.random()*6,s:.5+Math.random()*2}));
   BK=Array.from({length:16},()=>{const rad=(18+Math.random()*46)*d,col=BC[(Math.random()*5)|0],m=document.createElement('canvas');m.width=m.height=Math.ceil(rad*2);const q=m.getContext('2d'),g=q.createRadialGradient(rad,rad,0,rad,rad,rad);g.addColorStop(0,`rgba(${col},.35)`);g.addColorStop(.5,`rgba(${col},.14)`);g.addColorStop(1,`rgba(${col},0)`);q.fillStyle=g;q.fillRect(0,0,m.width,m.height);return{m,rad,x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.15*d,vy:-(.05+Math.random()*.2)*d,p:Math.random()*6}});
   SN=Array.from({length:Math.min(90,innerWidth/5)},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.5)*d,s:(Math.random()*.5+.25)*d,o:Math.random()*6}))};
  r();addEventListener('resize',r);
