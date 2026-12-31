@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дорогая Насиба Аммажон — с Новым годом</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Дорогая Насиба Аммажон — с Новым 2027 годом!">
+<meta property="og:description" content="Откройте открытку ✨">
+<meta property="og:url" content="https://manzuriy.github.io/nasiba/">
+<meta property="og:image" content="https://manzuriy.github.io/nasiba/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://manzuriy.github.io/nasiba/thumb.jpg">
+<meta name="claude:search" content="Личная новогодняя открытка для тёти. На ночном зимнем фоне с бирюзовыми куполами и ёлкой — золотая открытка с фото и обращением; по нажатию она раскрывается и показывает тёплые пожелания на новый год.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1a3a;--ink:#f6f1e7;--soft:#d5dcee;--gold:#e8c26a;--gold2:#b8892f;--tq:#3fc1c9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:#0b1a3a;color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:url(bg.jpg) center bottom/cover no-repeat}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:start center;padding:9vh 18px 48px}
+.card{width:min(380px,100%);text-align:center;padding:30px 22px 26px;border-radius:22px;border:1px solid rgba(232,194,106,.55);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 3l5 14 14 5-14 5-5 14-5-14-14-5 14-5z' fill='none' stroke='%23e8c26a' stroke-opacity='.13'/%3E%3C/svg%3E"),linear-gradient(165deg,rgba(22,48,106,.92),rgba(9,22,56,.94));
+box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 0 0 6px rgba(11,26,58,.6),inset 0 0 0 7px rgba(232,194,106,.35);backdrop-filter:blur(3px)}
+.kicker{color:var(--tq);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700}
+.photo{width:170px;height:170px;margin:18px auto 16px;border-radius:50%;padding:5px;background:conic-gradient(var(--gold),var(--tq),var(--gold),var(--gold2),var(--gold));box-shadow:0 0 40px rgba(232,194,106,.35)}
+.photo>div{width:100%;height:100%;border-radius:50%;background:#12295e center/cover no-repeat;display:grid;place-items:center;font-family:Prata,serif;font-size:64px;color:var(--gold)}
+h1{font-size:clamp(28px,8vw,36px);color:var(--gold);text-shadow:0 2px 24px rgba(232,194,106,.35)}
+.orn{display:block;width:170px;height:16px;margin:14px auto}
+.open{margin-top:8px;padding:13px 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#f3d58a,var(--gold2));color:#1a1405;font-weight:700;box-shadow:0 6px 24px rgba(232,194,106,.4)}
+.letter{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s ease}
+.letter>div{overflow:hidden}
+.card.on .letter{grid-template-rows:1fr}
+.card.on #open{display:none}
+.txt{text-align:left;padding-top:8px}
+.txt h2{font-size:24px;color:var(--gold);text-align:center;margin:6px 0 12px}
+.txt p{margin:0 0 12px;color:var(--soft)}
+.txt ul{margin:0 0 14px;padding:0;list-style:none}
+.txt li{position:relative;padding-left:24px;margin:8px 0}
+.txt li::before{content:"✦";position:absolute;left:0;color:var(--tq)}
+.dua{font-style:italic;color:var(--ink);border-left:2px solid var(--gold);padding-left:12px}
+.sign{text-align:right;font-family:Prata,serif;color:var(--gold);font-size:18px;margin-top:16px}
+.award{margin:6px 0 18px;padding:16px 14px;border-radius:16px;text-align:center;border:1px solid rgba(232,194,106,.6);background:radial-gradient(circle at 50% 0,rgba(232,194,106,.22),rgba(11,26,58,.2) 70%)}
+.award svg{width:64px;height:64px;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 14px rgba(232,194,106,.6))}
+.award small{display:block;color:var(--tq);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700}
+.award b{display:block;font-family:Prata,serif;font-weight:400;font-size:21px;line-height:1.25;color:var(--gold);margin:6px 0}
+.award span{color:var(--ink);font-size:15px}
+#fw{position:fixed;inset:0;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){.letter{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fw" aria-hidden="true"></canvas>
+<main>
+  <article class="card" id="card">
+    <div class="kicker">С Новым 2027 годом</div>
+    <div class="photo"><div id="ph">Н</div></div>
+    <h1>Дорогая<br>Насиба Аммажон</h1>
+    <svg class="orn" viewBox="0 0 170 16" aria-hidden="true"><path d="M0 8h66M104 8h66" stroke="#e8c26a"/><path d="M85 1l7 7-7 7-7-7z" fill="none" stroke="#e8c26a"/><path d="M85 4.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="#3fc1c9"/></svg>
+    <button class="open" id="open">Открыть открытку ✨</button>
+    <div class="letter"><div><div class="txt">
+      <h2>С Новым годом!</h2>
+      <div class="award">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 2h8l4 16-8 4zM42 2h-8l-4 16 8 4z" fill="#3fc1c9"/><circle cx="32" cy="40" r="20" fill="#e8c26a"/><circle cx="32" cy="40" r="15" fill="none" stroke="#7a5a1a" stroke-width="1.5"/><path d="M32 30l3 6.5 7 .8-5.2 4.8 1.4 7L32 45.6 25.8 49l1.4-7-5.2-4.8 7-.8z" fill="#fff6dc"/></svg>
+        <small>Номинация 2026 года</small>
+        <b>«Лучшая мама, бабушка<br>и переводчик года»</b>
+        <span>вручается вам! 🏆</span>
+      </div>
+            <p>Аммажон, спасибо вам за тепло, за заботу и за то, что вы всегда рядом. Вы для меня пример: умная, сильная и очень добрая.</p>
+      <p>В новом году желаю вам:</p>
+      <ul>
+        <li>крепкого здоровья и сил;</li>
+        <li>спокойствия и радости в доме;</li>
+        <li>чтобы работа приносила удовольствие, а клиентов было много;</li>
+        <li>счастья и успехов вашим детям;</li>
+        <li>исполнения всех желаний, даже тех, что пока в секрете.</li>
+      </ul>
+      <p class="dua">Пусть Аллах дарует вам баракат, здоровье и благополучие, и пусть этот год будет лучше прошлого. Амин.</p>
+      <div class="sign">С любовью, Манзура</div>
+      <button class="open" id="replay" style="display:block;margin:18px auto 0">🔊 Послушать ещё раз</button>
+    </div></div></div>
+  </article>
+</main>
+<script>
+
+function fireworks(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('fw'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+const cols=['#e8c26a','#f3d58a','#fff1c2','#3fc1c9','#ffd27a'];let ps=[],n=0,t0=performance.now();
+function burst(){const cx=c.width*(.2+Math.random()*.6),cy=c.height*(.12+Math.random()*.35);for(let i=0;i<70;i++){const a=Math.random()*6.283,v=1.5+Math.random()*3.5;ps.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:cols[Math.random()*cols.length|0]})}}
+const iv=setInterval(()=>{burst();if(++n>=7)clearInterval(iv)},420);burst();
+(function f(){x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='lighter';
+for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l-=.012;if(p.l>0){x.fillStyle=p.c;x.globalAlpha=p.l;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()}}x.globalAlpha=1;ps=ps.filter(p=>p.l>0);
+if(ps.length||performance.now()-t0<3500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+const au=new Audio('voice.mp3');const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.1;
+document.getElementById('open').onclick=()=>{document.getElementById('card').classList.add('on');fireworks();mu.play().catch(()=>{});setTimeout(()=>au.play().catch(()=>{}),1500)};
+document.getElementById('replay').onclick=()=>{au.currentTime=0;au.play().catch(()=>{})};
+// фото: положите файл photo.jpg рядом, и он появится в рамке
+(()=>{const i=new Image();i.onload=()=>{const p=document.getElementById('ph');p.style.backgroundImage='url(photo.jpg)';p.textContent=''};i.src='photo.jpg'})();
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,f=[];
+function r(){w=c.width=innerWidth;h=c.height=innerHeight;f=Array.from({length:Math.min(120,w/6)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.6,s:Math.random()*.6+.3,d:Math.random()*6}))}
+r();addEventListener('resize',r);
+(function t(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.85)';for(const p of f){p.y+=p.s;p.x+=Math.sin((p.y+p.d*40)/60)*.4;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(t)})()})();
+</script>
+</body>
+</html>
