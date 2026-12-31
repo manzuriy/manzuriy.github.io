@@ -3,142 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy New Year, Jasur</title>
-<meta name="claude:search" content="An animated New Year greeting page. Hundreds of small 'Happy New Year' phrases in many languages fly in from the depth of the screen and gather into a slowly rotating 3D Christmas tree, then rearrange into the year 2027 and a name, while a caption below cycles through greetings with their language. Like a particle text animation or digital greeting card.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>С Новым 2027 годом, Jasur</title>
+<meta property="og:title" content="С Новым 2027 годом!">
+<meta property="og:description" content="Открой поздравление ✨">
+<meta name="claude:search" content="Анимированное новогоднее поздравление: на чёрном фоне из светящихся точек вырастает ёлка с гирляндой и подарками, затем те же точки собираются в имя, которое поворачивается вправо и влево, и в число 2027. Ниже — пожелания на новый год.">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:#0c0604;color:#fdf6e4;font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#f6f1e7;font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #e8c26a;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.cap{position:fixed;left:0;right:0;bottom:max(9vh,56px);text-align:center;pointer-events:none;padding:0 16px}
-.cap b{display:block;font:600 clamp(30px,8vw,52px)/1.15 "Playfair Display",Georgia,serif;color:#fff8e6;text-shadow:0 0 24px rgba(255,200,90,.55);transition:opacity .6s,transform .6s}
-.cap span{display:block;margin-top:6px;font-size:14px;color:#ffd36b;opacity:.85;transition:opacity .6s}
-.cap.out b,.cap.out span{opacity:0;transform:translateY(8px)}
-.top{position:fixed;top:max(6vh,28px);left:0;right:0;text-align:center;font:500 15px Inter,sans-serif;color:#ffd36b;opacity:0;transition:opacity 1.2s;padding:0 16px}
-.top.on{opacity:.9}
-.again{position:fixed;right:16px;top:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,211,107,.5);background:rgba(12,6,4,.5);color:#fbe9ee;font:500 14px Inter,sans-serif;cursor:pointer}
-.again:focus-visible{outline:2px solid #ffd36b;outline-offset:3px}
-.start{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 70%,rgba(120,50,15,.55),rgba(12,6,4,.92) 70%);text-align:center;padding:24px;transition:opacity .9s,visibility .9s;cursor:pointer}
-.start.gone{opacity:0;visibility:hidden}
-.start h1{margin:0;font:600 clamp(30px,8vw,46px)/1.15 "Playfair Display",Georgia,serif;color:#fff8e6}
-.start p{margin:0;color:#ffd36b;font-size:16px}
-.start button{min-height:52px;padding:0 30px;border-radius:999px;border:1.5px solid #ffd36b;background:#8a2a14;color:#fff8e6;font:500 17px Inter,sans-serif;cursor:pointer;animation:pl 2.2s ease-in-out infinite}
-@keyframes pl{50%{transform:scale(1.06)}}
-.snd{position:fixed;left:16px;top:16px;min-height:44px;min-width:44px;border-radius:999px;border:1px solid rgba(255,211,107,.5);background:rgba(12,6,4,.5);color:#fdf6e4;font:500 14px Inter,sans-serif;cursor:pointer;padding:0 14px}
-</style>
-<canvas id="c"></canvas>
-<p class="top" id="top">Для тебя, Жасенька</p>
-<div class="cap out" id="cap"><b id="capt">Happy New Year</b><span id="capl">English</span></div>
-<button class="again" id="again">Сначала</button>
-<button class="snd" id="snd" aria-label="Звук">🔊</button>
-<div class="start" id="start"><h1>Для тебя, Жасенька</h1><p>Включи звук и нажми</p><button id="go">Открыть поздравление</button></div>
-<audio id="jazz" src="jazz.mp3" loop preload="auto"></audio>
-<audio id="fire" src="fire.mp3" loop preload="auto"></audio>
 
+<style>
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.type{position:absolute;left:0;right:0;text-align:center;font:700 clamp(14px,4.2vw,20px)/1.3 Montserrat,sans-serif;letter-spacing:.28em;padding:0 12px 0 calc(12px + .28em);color:#fff;text-shadow:0 0 12px rgba(255,255,255,.6);top:74%}
+.down{position:absolute;left:50%;bottom:max(4vh,22px);transform:translateX(-50%);padding:12px 26px;border-radius:999px;border:1px solid rgba(232,194,106,.6);color:#e8c26a;font:700 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.down.on{opacity:1;pointer-events:auto}
+.snd{position:absolute;right:14px;top:14px;z-index:6;min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(232,194,106,.5);background:rgba(0,0,0,.5)}
+.start{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:#000;transition:opacity .9s,visibility .9s;cursor:pointer}
+.start.gone{opacity:0;visibility:hidden}
+.start h1{margin:0;font:400 clamp(40px,11vw,60px)/1.1 "Marck Script",cursive;color:#fbf1dc}
+.start p{margin:0;color:#e8c26a;font-size:14px}
+.start button{padding:14px 30px;border-radius:999px;border:1.5px solid #e8c26a;background:#8c1020;color:#fff;font-weight:700;animation:pl 2.2s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.05)}}
+</style>
+<section class="hero" id="hero">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="type" id="type" aria-live="polite"></div>
+  <button class="down" id="down">Пожелания ↓</button>
+  <button class="snd" id="snd" aria-label="Звук">🔊</button>
+  <div class="start" id="start"><h1>Для тебя</h1><p>Включи звук и нажми</p><button>Открыть поздравление</button></div>
+</section>
+
+<style>
+.wish{position:relative;max-width:560px;margin:0 auto;padding:60px 18px 90px}
+.card{position:relative;padding:34px 24px 30px;border-radius:22px;border:1px solid rgba(232,194,106,.3);background:linear-gradient(165deg,#15171f,#07080c);box-shadow:0 0 50px rgba(232,194,106,.08)}
+.card h2{margin:0 0 6px;text-align:center;font:400 clamp(38px,10vw,52px)/1.1 "Marck Script",cursive;color:#e8c26a}
+.k{text-align:center;color:#7cf0ff;font:700 11px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+.card p{margin:0 0 14px;color:#d8dce8;font-size:15px}
+.card ul{list-style:none;margin:0 0 16px;padding:0}
+.card li{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed rgba(232,194,106,.18);color:#f6f1e7;font-size:15px}
+.card li::before{content:"✦";position:absolute;left:4px;top:8px;color:#e8c26a}
+.sign{text-align:right;font:400 30px "Marck Script",cursive;color:#e8c26a;margin-top:10px}
+.again{display:block;margin:26px auto 0;padding:12px 26px;border-radius:999px;border:1px solid rgba(232,194,106,.5);color:#e8c26a;font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
+</style>
+<section class="wish" id="wish">
+  <div class="card rv">
+    <h2>С Новым годом!</h2>
+    <div class="k">2027</div>
+    <p>Пусть этот год будет годом, когда всё задуманное наконец начнёт получаться. Ты много работаешь и многого добиваешься сам, и это видно.</p>
+    <ul>
+      <li>учёбы без лишних нервов и сессий на отлично;</li>
+      <li>чтобы все заявки и отборы, куда ты подаёшься, заканчивались словом «accepted»;</li>
+      <li>работы мечты и проектов, которыми можно гордиться;</li>
+      <li>здоровья тебе и твоей семье;</li>
+      <li>верных людей рядом и побольше поводов улыбаться.</li>
+    </ul>
+    <p>Пусть Аллах облегчит тебе каждый путь и даст баракат во всём, что ты делаешь. Амин.</p>
+    <div class="sign">Манзура</div>
+    <button class="again" id="again">Посмотреть ещё раз ↑</button>
+  </div>
+</section>
+
+<audio id="jazz" src="jazz.mp3" loop preload="auto"></audio>
 <script>
 {
-const cv=document.getElementById('c'),x=cv.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const G=[
- ['Happy New Year','English'],['Yangi yilingiz bilan!','O‘zbekcha'],['С Новым годом!','Русский'],['Mutlu yıllar!','Türkçe'],
- ['¡Feliz Año Nuevo!','Español'],['Bonne année !','Français'],['Frohes neues Jahr!','Deutsch'],['Buon anno!','Italiano'],
- ['새해 복 많이 받으세요','한국어'],['明けましておめでとう','日本語'],['新年快乐','中文'],['سنة سعيدة','العربية'],
- ['Соли нав муборак!','Тоҷикӣ'],['Feliz Ano Novo!','Português'],['Gelukkig nieuwjaar!','Nederlands']
-];
-const CAP=[['Happy New Year','English'],['С Новым годом!','Русский'],['Соли нав муборак!','Тоҷикӣ'],['Mutlu yıllar!','Türkçe'],['¡Feliz Año Nuevo!','Español']];
-const WORDS=G.map(g=>g[0]).concat(['Jasur','2027','Jasur','Happy New Year','2027']);
-let W,H,DPR,N,P=[],shapes={},bg,fire,BK=[];
-const COLS=['#3fae5a','#86d68f','#24804a','#ff4d5a','#ffd36b','#7cc4ff','#fffbe8','#b07a45'],SP={},BASE=24;
-function sprite(w,c){const k=w+'|'+c;if(SP[k])return SP[k];const m=document.createElement('canvas'),g=m.getContext('2d');
- g.font=`500 ${BASE}px Inter,Arial,sans-serif`;const tw=Math.ceil(g.measureText(w).width)+4;m.width=tw;m.height=BASE+8;
- g.font=`500 ${BASE}px Inter,Arial,sans-serif`;g.textBaseline='middle';g.fillStyle=COLS[c];g.fillText(w,2,m.height/2);return SP[k]=m}
-const R=()=>Math.random();
-
-function sampleText(txt,count,depth){
- const c=document.createElement('canvas'),w=600,h=260;c.width=w;c.height=h;const g=c.getContext('2d');
- g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
- let fs=230;g.font=`900 ${fs}px Inter,Arial,sans-serif`;while(g.measureText(txt).width>w*.94){fs-=6;g.font=`900 ${fs}px Inter,Arial,sans-serif`}
- g.fillText(txt,w/2,h/2);const d=g.getImageData(0,0,w,h).data,pts=[];
- for(let y=0;y<h;y+=3)for(let xx=0;xx<w;xx+=3)if(d[(y*w+xx)*4+3]>128)pts.push([(xx-w/2)/w*1.9,(y-h/2)/w*1.9]);
- const out=[];for(let i=0;i<count;i++){const p=pts[(R()*pts.length)|0];out.push([p[0],p[1],(R()-.5)*depth])}return out}
-function tree(count){const pts=[],cols=[],sz=[],yT=-.85,yF=.6;
- const rAt=y=>{let best=0;for(let j=0;j<4;j++){const top=yT+j*.31,bot=top+.48,rb=.3+.14*j;if(y>=top&&y<=bot)best=Math.max(best,rb*(y-top)/.48)}return best};
- for(let i=0;i<count;i++){const q=R();let p,c,s=.6+R()*.6;
-  if(q<.05){const a=R()*6.283,rr=.07*Math.sqrt(R());p=[Math.cos(a)*rr,yF+.02+R()*.24,Math.sin(a)*rr];c=7}
-  else if(q<.15){const v=R(),y=yT+.12+v*(yF-yT-.14),r=rAt(y),a=v*Math.PI*9;p=[Math.cos(a)*r,y+.02,Math.sin(a)*r];c=4;s=.55+R()*.3}
-  else if(q<.24){const j=(R()*4)|0,top=yT+j*.31,u=.35+R()*.65,rb=.3+.14*j,r=rb*u,a=R()*6.283;p=[Math.cos(a)*r,top+u*.48+.05*u*u,Math.sin(a)*r];c=[3,4,5,6][(R()*4)|0];s=1.15+R()*.5}
-  else{const j=(R()*4)|0,top=yT+j*.31,u=Math.sqrt(R()),rb=.3+.14*j,r=rb*u*Math.sqrt(.8+.2*R()),a=R()*6.283;p=[Math.cos(a)*r,top+u*.48+.06*(r/rb)**2,Math.sin(a)*r];c=R()<.4?0:R()<.6?1:2}
-  pts.push(p);cols.push(c);sz.push(s)}
- return {pts,cols,sz}}
-function setup(){DPR=Math.min(devicePixelRatio||1,1.5);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;
- bg=document.createElement('canvas');bg.width=W;bg.height=H;{const b=bg.getContext('2d'),g=b.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(W,H)*.7);g.addColorStop(0,'#3a2112');g.addColorStop(.5,'#1e1009');g.addColorStop(1,'#0c0604');b.fillStyle=g;b.fillRect(0,0,W,H)}
- fire=document.createElement('canvas');fire.width=W;fire.height=Math.round(H*.5);{const f=fire.getContext('2d'),g2=f.createRadialGradient(W/2,fire.height*1.15,0,W/2,fire.height*1.15,Math.max(W*.9,fire.height));g2.addColorStop(0,'rgba(255,140,40,.75)');g2.addColorStop(.35,'rgba(230,80,20,.35)');g2.addColorStop(1,'rgba(120,30,0,0)');f.fillStyle=g2;f.fillRect(0,0,W,fire.height);f.globalCompositeOperation='destination-in';const m2=f.createLinearGradient(0,0,0,fire.height);m2.addColorStop(0,'rgba(0,0,0,0)');m2.addColorStop(.6,'rgba(0,0,0,1)');f.fillStyle=m2;f.fillRect(0,0,W,fire.height)}
- BK=Array.from({length:22},(_,i)=>{const side=i%2?1:0,r=(10+R()*26)*DPR,c=['255,190,90','255,120,70','255,230,160','255,90,90','140,220,150'][(R()*5)|0],m=document.createElement('canvas');m.width=m.height=Math.ceil(r*2);const q=m.getContext('2d'),gg=q.createRadialGradient(r,r,0,r,r,r);gg.addColorStop(0,`rgba(${c},.55)`);gg.addColorStop(.6,`rgba(${c},.25)`);gg.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gg;q.fillRect(0,0,m.width,m.height);
-  const y=R()*.6;return {m,x:side?W*(.86+R()*.14):W*R()*.14,y:H*(.04+y),r,ph:R()*6,sp:.6+R()*1.4}});
- N=Math.round(Math.min(480,Math.max(320,innerWidth*innerHeight/1100)));
- const T=tree(N);shapes={tree:T.pts,y:sampleText('2027',N,.25),n:sampleText('JASUR',N,.25)};
- P=Array.from({length:N},(_,i)=>({w:WORDS[i%WORDS.length],x:(R()-.5)*6,y:(R()-.5)*6,z:6+R()*14,s:T.sz[i],c:T.cols[i],xc:R()<.55?4:6,sw:['2027','Jasur','✦','NY','★'][(R()*5)|0]}));}
-
-const seq=[['fly',0,3.2],['tree',3.2,13],['y',13,19],['n',19,25],['tree',25,31]];
-const SN=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),v:.0008+Math.random()*.0016,r:.6+Math.random()*1.4,p:Math.random()*6}));
-let t0=performance.now(),lastCap=-1;
-const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
-function stage(t){t%=31;for(const s of seq)if(t>=s[1]&&t<s[2])return[s[0],(t-s[1])/(s[2]-s[1]),t];return['tree',0,t]}
-
-function frame(now){
- const t=Math.max(0,(now-t0)/1000),[st,k,tl]=stage(t);
- x.globalCompositeOperation='source-over';
- x.globalAlpha=st==='fly'?.55:1;x.drawImage(bg,0,0);
- x.globalAlpha=.75+.2*Math.sin(t*7.3)*Math.sin(t*3.1)+.05*Math.sin(t*17);x.drawImage(fire,0,H-fire.height);
- for(const b of BK){x.globalAlpha=.45+.4*Math.sin(t*b.sp+b.ph);x.drawImage(b.m,b.x-b.r,b.y-b.r)}
+const cv=document.getElementById('c'),x=cv.getContext('2d'),hero=document.getElementById('hero');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,R=Math.random;
+const NAME='JASUR',TYPE='С НОВЫМ ГОДОМ, JASUR';
+const yT=-.92,yB=.56,HT=yB-yT,coneR=y=>.6*((y-yT)/HT);
+const tierR=y=>{const n=9,f=(y-yT)/HT,u=(f*n)%1;return coneR(y)*(.72+.34*u)+.03};
+let W,H,DPR,P=[],SN=[],SH={};
+const TC=['#ffd36b','#fff1c8','#ffffff','#ff4d5a','#7cf0ff','#ffd36b'];
+function add(x0,y0,z0,c,s,a){P.push({tx:x0,ty:y0,tz:z0,x:x0,y:y0,z:z0,c,s,a,tc:TC[(R()*TC.length)|0]})}
+function build(){P=[];
+ const G=['#1f7a3a','#2f9a4a','#43b05c','#1a6630','#6fcf7f'];
+ for(let i=0;i<4800;i++){const y=yT+.03+Math.pow(R(),.85)*(HT-.03),rr=tierR(y)*Math.sqrt(.55+.45*R()),a=R()*6.283;add(Math.cos(a)*rr,y,Math.sin(a)*rr,G[(R()*5)|0],R()<.08?1.7:1,.7+(y-yT)/HT*4.6)}
+ for(let i=0;i<900;i++){const a=R()*6.283,r=.12+Math.sqrt(R())*.85;add(Math.cos(a)*r,yB+.06+R()*.015,Math.sin(a)*r*.98,R()<.7?'#eef4ff':'#9fb4d8',R()<.1?1.6:1,5.1+R()*.9)}
+ const BX=[[-.36,.38,.085,'#d22a2a'],[-.04,.56,.075,'#e9e9ef'],[.3,.42,.08,'#d22a2a'],[.55,.05,.07,'#2a58c8'],[.36,-.42,.075,'#d22a2a'],[-.52,-.12,.08,'#2e9a4a'],[-.18,-.52,.07,'#e9e9ef'],[.12,.36,.06,'#2a58c8']];
+ BX.forEach((b,k)=>{const [bx,bz,sz,col]=b,by=yB+.06-sz,ap=5.6+k*.18;for(let i=0;i<260;i++){const f=(R()*6)|0,u=R()*2-1,v=R()*2-1;let p;if(f<2)p=[f?1:-1,u,v];else if(f<4)p=[u,f==2?1:-1,v];else p=[u,v,f==4?1:-1];const rib=Math.abs(p[0])<.16||Math.abs(p[2])<.16;add(bx+p[0]*sz,by+p[1]*sz,bz+p[2]*sz,rib?'#ffd36b':col,1.1,ap)}});
+ for(let i=0;i<900;i++){const v=i/900,y=yT+.1+v*(HT-.14),a=v*Math.PI*14,r=tierR(y)+.01,gold=i%2==0;add(Math.cos(a+(gold?0:Math.PI))*r,y+(gold?0:.015),Math.sin(a+(gold?0:Math.PI))*r,gold?'#ffd36b':'#ff3b4a',gold?1.25:1.15,7.2+v*3)}
+ const O=['#ff3b4a','#ffd36b','#4d8bff','#ff8ad8','#ffffff','#7cf0ff'];
+ for(let i=0;i<120;i++){const y=yT+.12+R()*(HT-.16),a=R()*6.283,r=tierR(y);add(Math.cos(a)*r,y,Math.sin(a)*r,O[(R()*6)|0],2.4,9.6+R()*1.2)}
+ SH={name:sample(NAME),year:sample('2027')};
+ SN=Array.from({length:70},()=>({x:R(),y:R(),v:.0005+R()*.0012,r:.5+R()*1.1}))}
+function sample(txt){const c=document.createElement('canvas'),w=700,h=260;c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+ let fs=230;g.font=`900 ${fs}px Montserrat,Arial,sans-serif`;while(g.measureText(txt).width>w*.94){fs-=6;g.font=`900 ${fs}px Montserrat,Arial,sans-serif`}g.fillText(txt,w/2,h/2);
+ const d=g.getImageData(0,0,w,h).data,pts=[];for(let y=0;y<h;y+=2)for(let xx=0;xx<w;xx+=2)if(d[(y*w+xx)*4+3]>128)pts.push([(xx-w/2)/w*1.45,(y-h/2)/w*1.45+.05]);
+ return P.map(()=>{const p=pts[(R()*pts.length)|0];return[p[0]+(R()-.5)*.006,p[1]+(R()-.5)*.006,(R()-.5)*.08]})}
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.width=hero.clientWidth*DPR;H=cv.height=hero.clientHeight*DPR}
+// сцены: рост ёлки → имя → 2027 → снова ёлка, по кругу
+const LOOP=[['tree',0,13.5],['name',13.5,21],['year',21,27],['tree',27,34],['name',34,41],['year',41,47]];
+const stage=t=>{if(t<47){for(const s of LOOP)if(t>=s[1]&&t<s[2])return[s[0],t-s[1]]}const u=(t-27)%20;return u<7?['tree',u]:u<14?['name',u-7]:['year',u-14]};
+let t0=0,run=false,vis=true,typed=false,shown=false;
+function frame(now){if(!run)return;const t=(now-t0)/1000,[st,lt]=stage(t);
+ x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,W,H);
+ for(const f of SN){f.y+=f.v;if(f.y>1)f.y=0;x.fillStyle='rgba(255,255,255,.55)';x.fillRect(f.x*W,f.y*H,f.r*DPR,f.r*DPR)}
+ const txt=st!=='tree',sc=Math.min(W*.72,H*.32),cx=W/2,cy=H*.36;
+ const ang=txt?Math.sin(lt*1.1)*.75:t*.32,ca=Math.cos(ang),sa=Math.sin(ang),tilt=txt?0:.18,ct=Math.cos(tilt),stl=Math.sin(tilt);
+ const tg=st==='name'?SH.name:st==='year'?SH.year:null,f=t<13.5?1:.075;
+ x.globalCompositeOperation='lighter';
+ for(let i=0;i<P.length;i++){const p=P[i];const k=(t-p.a)/.5;if(k<=0)continue;
+  const gx=tg?tg[i][0]:p.tx,gy=tg?tg[i][1]:p.ty,gz=tg?tg[i][2]:p.tz;
+  if(f>=1){p.x=gx;p.y=gy;p.z=gz}else{p.x+=(gx-p.x)*f;p.y+=(gy-p.y)*f;p.z+=(gz-p.z)*f}
+  const rx=p.x*ca-p.z*sa,rz=p.x*sa+p.z*ca,ry=p.y*ct-rz*stl,rz2=p.y*stl+rz*ct,ps=3/(3+rz2),sz=p.s*DPR*1.15*ps;
+  x.globalAlpha=Math.min(1,k)*(.45+.55*Math.min(1,ps));x.fillStyle=txt?p.tc:p.c;x.fillRect(cx+rx*sc*ps-sz/2,cy+ry*sc*ps-sz/2,sz,sz)}
  x.globalAlpha=1;
- const txt=st==='y'||st==='n',sc=Math.min(W,H*.62)*(txt?.44:.56),cx=W/2,cy=H*.44;
- const ang=(st==='tree'?tl*.45:Math.sin(tl*.6)*.35);
- const target=st==='fly'?shapes.tree:shapes[st];
- const ca=Math.cos(ang),sa=Math.sin(ang);
- x.textAlign='center';x.textBaseline='middle';
- const draw=[];
- for(let i=0;i<N;i++){const p=P[i],tg=target[i];
-  const f=st==='fly'?Math.min(1,ease(Math.min(1,k*1.15)))*.09+.012:.06;
-  p.x+=(tg[0]-p.x)*f;p.y+=(tg[1]-p.y)*f;p.z+=(tg[2]-p.z)*f;
-  const rx=p.x*ca-p.z*sa,rz=p.x*sa+p.z*ca,persp=2.6/(2.6+rz);
-  draw.push([rz,cx+rx*sc*persp,cy+p.y*sc*persp,persp,p])}
- x.globalCompositeOperation='source-over';
- for(const [rz,px,py,ps,p] of draw){if(ps<=0)continue;
-  const fs=Math.max(3,(txt?5:7.5)*DPR*ps*p.s),al=txt?.95:Math.max(.15,Math.min(1,(ps-.4)));
-  const im=sprite(txt?p.sw:p.w,txt?p.xc:p.c),k2=fs/BASE,w2=im.width*k2,h2=im.height*k2;
-  x.globalAlpha=al;x.drawImage(im,px-w2/2,py-h2/2,w2,h2)}
- x.globalAlpha=1;
- for(const f of SN){f.y-=f.v;if(f.y<.35)f.y=1;x.fillStyle=`rgba(255,${150+((f.p*20)|0)},60,${Math.min(1,(f.y-.35)*2.2)})`;x.beginPath();x.arc((f.x+Math.sin(t*1.2+f.p)*.015)*W,f.y*H,f.r*DPR,0,7);x.fill()}
- if(st==='tree'&&k>.05||st==='fly'&&k>.8){const sy=cy-.9*sc,r=14*DPR*(1+.12*Math.sin(t*3));
-  const sg=x.createRadialGradient(cx,sy,0,cx,sy,r*4);sg.addColorStop(0,'rgba(255,225,150,.9)');sg.addColorStop(1,'rgba(255,225,150,0)');x.fillStyle=sg;x.beginPath();x.arc(cx,sy,r*4,0,7);x.fill();
-  x.fillStyle='#ffe3a0';x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,sy+Math.sin(a)*rr)}x.fill()}
- // captions
- const ci=st==='fly'?-1:(st==='n'||tl>=25)?99:Math.floor((tl-3.2)/3)%CAP.length;
- if(ci!==lastCap){lastCap=ci;const cap=document.getElementById('cap');cap.classList.add('out');
-  if(ci!==-1)setTimeout(()=>{const [a,b]=ci===99?['Happy New Year, Jasur!','С Новым 2027 годом, Джасур']:CAP[ci];
-   document.getElementById('capt').textContent=a;document.getElementById('capl').textContent=b;cap.classList.remove('out')},400)}
- document.getElementById('top').classList.toggle('on',st!=='fly');
- if(!reduce)requestAnimationFrame(frame)}
-
-function restart(){setup();t0=performance.now();lastCap=-2}
-const jz=document.getElementById('jazz'),fr=document.getElementById('fire');let on=true;
-function fadeIn(a,v){a.volume=0;const st=performance.now();(function f(){const k=Math.min(1,(performance.now()-st)/2500);a.volume=v*k;if(k<1)requestAnimationFrame(f)})()}
-function begin(){const s=document.getElementById('start');if(s.classList.contains('gone'))return;s.classList.add('gone');restart();
- for(const [a,v] of [[jz,.7],[fr,.35]]){a.currentTime=0;a.play().then(()=>fadeIn(a,v)).catch(()=>{})}}
+ if(!txt&&t>.2){const sy=cy+(yT-.07)*ct*sc,r=sc*.055*(1+.08*Math.sin(t*3)),a=Math.min(1,(t-.2)/.6),g=x.createRadialGradient(cx,sy,0,cx,sy,r*3.5);
+  g.addColorStop(0,`rgba(255,235,170,${.55*a})`);g.addColorStop(1,'rgba(255,235,170,0)');x.fillStyle=g;x.beginPath();x.arc(cx,sy,r*3.5,0,7);x.fill();
+  x.globalCompositeOperation='source-over';x.globalAlpha=a;x.fillStyle='#f3e2b0';x.beginPath();for(let i=0;i<10;i++){const q=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(q)*rr,sy+Math.sin(q)*rr)}x.fill();x.globalAlpha=1}
+ document.getElementById('type').style.top=((cy+(yB+.5)*sc)/DPR)+'px';
+ if(!typed&&t>11){typed=true;const el=document.getElementById('type');let i=0;const iv=setInterval(()=>{el.textContent=TYPE.slice(0,++i);if(i>=TYPE.length)clearInterval(iv)},95)}
+ if(!shown&&t>22){shown=true;document.getElementById('down').classList.add('on')}
+ if(vis)requestAnimationFrame(frame);else run=false}
+const jz=document.getElementById('jazz');
+function begin(){const s=document.getElementById('start');if(s.classList.contains('gone'))return;s.classList.add('gone');size();build();t0=performance.now();
+ jz.currentTime=0;jz.play().catch(()=>{});
+ if(RM){document.getElementById('type').textContent=TYPE;document.getElementById('down').classList.add('on');t0-=14000}
+ run=true;requestAnimationFrame(frame)}
 document.getElementById('start').addEventListener('click',begin);
-document.getElementById('snd').addEventListener('click',()=>{on=!on;for(const a of [jz,fr]){if(on)a.play().catch(()=>{});else a.pause()}document.getElementById('snd').textContent=on?'🔊':'🔇'});
-document.getElementById('again').addEventListener('click',restart);
-addEventListener('resize',()=>{const o=P;setup();o.length&&P.forEach((p,i)=>{if(o[i])Object.assign(p,{x:o[i].x,y:o[i].y,z:o[i].z})})});
-setup();requestAnimationFrame(frame);
+document.getElementById('down').onclick=()=>document.getElementById('wish').scrollIntoView({behavior:'smooth'});
+document.getElementById('again').onclick=()=>{hero.scrollIntoView({behavior:'smooth'});typed=false;shown=false;document.getElementById('type').textContent='';document.getElementById('down').classList.remove('on');build();t0=performance.now()};
+document.getElementById('snd').onclick=()=>{if(jz.paused){jz.play().catch(()=>{});document.getElementById('snd').textContent='🔊'}else{jz.pause();document.getElementById('snd').textContent='🔇'}};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!run&&t0){run=true;requestAnimationFrame(frame)}}).observe(hero);
+addEventListener('resize',()=>{if(t0)size()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
 </script>
 </body>
