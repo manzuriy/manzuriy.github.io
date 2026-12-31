@@ -99,7 +99,7 @@ const iv=setInterval(()=>{burst();if(++n>=7)clearInterval(iv)},420);burst();
 (function f(){x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='lighter';
 for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l-=.012;if(p.l>0){x.fillStyle=p.c;x.globalAlpha=p.l;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()}}x.globalAlpha=1;ps=ps.filter(p=>p.l>0);
 if(ps.length||performance.now()-t0<3500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
-const au=new Audio('voice.mp3');const mu=new Audio('music.mp3');mu.loop=true;mu.volume=.1;
+const au=new Audio('voice.mp3');const mu=new Audio('music.mp3');mu.loop=true;mu.volume=1;
 document.getElementById('open').onclick=()=>{document.getElementById('card').classList.add('on');fireworks();mu.play().catch(()=>{});setTimeout(()=>au.play().catch(()=>{}),1500)};
 document.getElementById('replay').onclick=()=>{au.currentTime=0;au.play().catch(()=>{})};
 // фото: положите файл photo.jpg рядом, и он появится в рамке
